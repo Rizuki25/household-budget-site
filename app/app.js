@@ -376,7 +376,7 @@ function renderDashboard() {
 
 function getFilteredTransactions() {
   const q = txFilters.search.trim().toLowerCase();
-  return state.transactions
+  return getMonthTransactions(state)
     .filter((tx) => {
       if (txFilters.category !== 'all' && tx.category !== txFilters.category) return false;
       if (txFilters.type !== 'all' && tx.type !== txFilters.type) return false;
@@ -387,8 +387,7 @@ function getFilteredTransactions() {
         if (!hay.includes(q)) return false;
       }
       return true;
-    })
-    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+    });
 }
 
 function renderTransactionsResults() {
@@ -396,6 +395,7 @@ function renderTransactionsResults() {
   const clearBtn = document.querySelector('[data-action="clear-tx-filters"]');
   if (!container) return;
 
+  const monthLabel = formatMonthLabel(state.selectedMonth);
   const rows = getFilteredTransactions();
   let sumIncome = 0;
   let sumExpense = 0;
@@ -415,7 +415,7 @@ function renderTransactionsResults() {
 
   container.innerHTML = `
     <div class="summary-strip">
-      <span>Showing <strong>${rows.length}</strong> ${rows.length === 1 ? 'transaction' : 'transactions'}</span>
+      <span>Showing <strong>${rows.length}</strong> ${rows.length === 1 ? 'transaction' : 'transactions'} in ${esc(monthLabel)}</span>
       <div class="summary-metrics num">
         <span>Income: <strong class="amt-income">${esc(formatUSD(sumIncome))}</strong></span>
         <span>Spending: <strong>${esc(formatUSD(sumExpense))}</strong></span>
@@ -476,12 +476,13 @@ function renderTransactionsResults() {
 
 function renderTransactions() {
   const categories = getAllCategories(state);
+  const monthLabel = formatMonthLabel(state.selectedMonth);
 
   mainEl.innerHTML = `
     <div class="page-header">
       <div>
         <h1>Transactions</h1>
-        <p class="page-subtitle">Search, filter, add, edit, and manage all household income and spending entries.</p>
+        <p class="page-subtitle">${esc(monthLabel)} · Search, filter, add, edit, and manage household income and spending entries.</p>
       </div>
       <div class="header-actions">
         <button type="button" class="btn btn-secondary" data-action="export-csv">Export CSV</button>
