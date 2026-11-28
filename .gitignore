@@ -1,0 +1,8 @@
+out/
+.DS_Store
+*.log
+*.tar.gz
+wallet.json
+*.keypair
+.env
+.env.*

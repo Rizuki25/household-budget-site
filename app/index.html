@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porchlight — Household Budget</title>
+  <meta name="description" content="Offline-first household budget manager with dashboard, transactions, category budgets, recurring bills, savings goals, and SVG reports." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <a href="#/dashboard" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <rect width="28" height="28" rx="7" fill="#1B6B53" />
+              <path d="M7 13.5L14 7.5L21 13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9.5 12.5V20H18.5V12.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="14" cy="16" r="2" fill="#F4C16D" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Porchlight</strong>
+            <small>Household Budget</small>
+          </span>
+        </a>
+      </div>
+
+      <nav class="nav-list" id="primary-nav">
+        <a class="nav-item" href="#/dashboard" data-route="dashboard">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="#/transactions" data-route="transactions">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Transactions</span>
+        </a>
+        <a class="nav-item" href="#/budgets" data-route="budgets">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 15.5V4.5M3.5 15.5H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="10" width="2.5" height="5.5" rx="0.8" fill="currentColor"/><rect x="10" y="7" width="2.5" height="8.5" rx="0.8" fill="currentColor"/><rect x="14" y="4.5" width="2.5" height="11" rx="0.8" fill="currentColor"/></svg>
+          <span>Budgets</span>
+          <span class="nav-badge badge-alert" id="nav-badge-budgets" hidden></span>
+        </a>
+        <a class="nav-item" href="#/bills" data-route="bills">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 8H17M7 2.5V5M13 2.5V5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Bills</span>
+          <span class="nav-badge badge-warn" id="nav-badge-bills" hidden></span>
+        </a>
+        <a class="nav-item" href="#/goals" data-route="goals">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1.2" fill="currentColor"/></svg>
+          <span>Savings Goals</span>
+        </a>
+        <a class="nav-item" href="#/reports" data-route="reports">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3A7 7 0 1 0 17 10H10V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.5 3.5A7 7 0 0 1 16.5 7.5H12.5V3.5Z" fill="currentColor"/></svg>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="month-picker-box">
+          <label for="month-select-sidebar">Active Month</label>
+          <select id="month-select-sidebar" class="select-input" aria-label="Select active budget month"></select>
+        </div>
+        <div class="offline-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Offline · Saved in browser</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm btn-full" id="btn-reset-demo">
+          Reset Sample Data
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="mobile-header">
+        <div class="mobile-top-row">
+          <a href="#/dashboard" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+                <rect width="28" height="28" rx="7" fill="#1B6B53" />
+                <path d="M7 13.5L14 7.5L21 13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9.5 12.5V20H18.5V12.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="14" cy="16" r="2" fill="#F4C16D" />
+              </svg>
+            </span>
+            <strong>Porchlight</strong>
+          </a>
+          <div class="mobile-header-actions">
+            <select id="month-select-mobile" class="select-input select-compact" aria-label="Select month"></select>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-mobile-add">+ Add</button>
+          </div>
+        </div>
+        <nav class="mobile-nav" aria-label="Mobile Navigation" id="mobile-nav">
+          <a class="mobile-nav-link" href="#/dashboard" data-route="dashboard">Dashboard</a>
+          <a class="mobile-nav-link" href="#/transactions" data-route="transactions">Transactions</a>
+          <a class="mobile-nav-link" href="#/budgets" data-route="budgets">Budgets</a>
+          <a class="mobile-nav-link" href="#/bills" data-route="bills">Bills</a>
+          <a class="mobile-nav-link" href="#/goals" data-route="goals">Goals</a>
+          <a class="mobile-nav-link" href="#/reports" data-route="reports">Reports</a>
+        </nav>
+      </header>
+
+      <main class="main-content" id="app-main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
